@@ -16,6 +16,11 @@ Practice progress, starred questions, mock-exam attempts, and application prefer
 
 Core study features work offline. The application may open an external browser when the user chooses a privacy, licence, source, or support link. Those external services have their own privacy practices.
 
+After a passed mock exam, the application may ask the device's app store to show
+its rating dialog. Any rating or review is submitted to and handled by Apple or
+Google under their privacy policies; the application does not receive or store
+it. The application only records on the device which version last asked.
+
 ## Free access and optional support
 
 All application features are available free of charge. The application does

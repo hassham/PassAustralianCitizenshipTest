@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,7 @@ import '../../../shared/presentation/dialog_action_buttons.dart';
 import '../../progress/application/progress_providers.dart';
 import '../../practice/application/practice_controller.dart';
 import '../application/exam_controller.dart';
+import '../application/review_prompt.dart';
 
 class ExamScreen extends ConsumerStatefulWidget {
   const ExamScreen({super.key});
@@ -340,7 +343,14 @@ class _ExamResultsView extends ConsumerWidget {
     final state = ref.watch(examControllerProvider);
     final result = state.result!;
     final analytics = ref.watch(readinessInsightsProvider);
-    return Scaffold(
+    // Ask for a rating only as the user leaves the results of a passed exam.
+    void requestReviewIfPassed() {
+      if (result.passed) {
+        unawaited(ref.read(reviewPromptProvider).requestAfterPassedExam());
+      }
+    }
+
+    final scaffold = Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: const Text('Exam results'),
@@ -473,12 +483,22 @@ class _ExamResultsView extends ConsumerWidget {
             ),
             const SizedBox(height: 10),
             OutlinedButton(
-              onPressed: () => context.goNamed(AppRoutes.exams),
+              onPressed: () {
+                requestReviewIfPassed();
+                context.goNamed(AppRoutes.exams);
+              },
               child: const Text('Back to exams'),
             ),
           ],
         ),
       ),
+    );
+    return PopScope(
+      // The system back button and back gesture also leave the results.
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) requestReviewIfPassed();
+      },
+      child: scaffold,
     );
   }
 }

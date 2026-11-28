@@ -1,3 +1,6 @@
+# Private growth-agent notes (download figures, drafts); this repo is public
+/.claude/growth/
+
 # Miscellaneous
 *.class
 *.log
