@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (unreleased)
+
+- After a passed mock exam, the app may ask for a rating using the app store's
+  own dialog, at most once per app version.
+- Android now shows the app name as "Pass Citizenship Test".
+
 ## 1.0.0 (2026-08-09)
 
 Initial release.
