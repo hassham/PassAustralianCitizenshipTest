@@ -16,6 +16,13 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
+      # The runner's default Java is newer than this project's Gradle supports.
+      - name: Install Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
