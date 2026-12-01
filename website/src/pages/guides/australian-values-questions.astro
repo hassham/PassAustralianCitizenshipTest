@@ -1,0 +1,63 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { guides, guidePath } from '../../lib/guides.ts';
+import { appCountFor, questionsFor } from '../../lib/questions.ts';
+import { BOOKLET_URL, OFFICIAL_PRACTICE_URL } from '../../lib/site.ts';
+---
+
+<GuideLayout guide={guides.values}>
+  <h2>Why this section matters most</h2>
+  <p>
+    The test includes 5 Australian values questions, and all 5 must be answered correctly. You also need at
+    least 15 out of 20 overall. A single wrong values answer means the test is not passed, even with 19 out
+    of 20. Source: the Home Affairs <a href={OFFICIAL_PRACTICE_URL} rel="noopener">practice test page</a>.
+  </p>
+
+  <h2>The ideas to understand</h2>
+  <p>
+    Values are covered in Part 4 of <a href={BOOKLET_URL} rel="noopener">Our Common Bond</a> (pages 36–41 of
+    the 2020 testable edition). In summary, make sure you understand these.
+  </p>
+
+  <h3>The rule of law and freedom</h3>
+  <ul>
+    <li>Everyone must obey Australian law, and religious laws have no legal status.</li>
+    <li>People can express their ideas freely, within the law.</li>
+    <li>Protest is allowed when it is peaceful and does not injure people or damage property.</li>
+    <li>People are free to follow any religion, and to join or leave legal organisations.</li>
+  </ul>
+
+  <h3>Respect and equality</h3>
+  <ul>
+    <li>All people have equal rights under Australian law, whatever their gender, background or beliefs.</li>
+    <li>A “fair go” means achievement should come from hard work and talent.</li>
+    <li>Disagreement is handled peacefully, with respect for other people’s views.</li>
+    <li>Violence, including within families, and racism are not acceptable.</li>
+  </ul>
+
+  <h3>Participation and community</h3>
+  <ul>
+    <li>People who are able to should try to support themselves and their families.</li>
+    <li>“Mateship” means helping each other in times of need, and volunteering is valued.</li>
+    <li>Learning English helps with education, work and taking part in the community.</li>
+    <li>Suspected serious crime should be reported to the authorities.</li>
+  </ul>
+
+  <h2>How to practise</h2>
+  <ol>
+    <li>Read Part 4 slowly, including the examples.</li>
+    <li>
+      Work through our <a href="/practice/australian-values/">{questionsFor('values').length} free values questions</a>
+      (the app has {appCountFor('values')}).
+    </li>
+    <li>For every miss, open the page referenced under the answer and reread it.</li>
+    <li>Repeat until you get every question right, then take a <a href="/practice-test/">timed mock test</a>.</li>
+  </ol>
+  <p class="note">
+    Watch for questions that ask what is <em>not</em> acceptable or what someone <em>cannot</em> do. Read
+    the whole question before choosing.
+  </p>
+  <p>
+    New to the test? Start with <a href={guidePath(guides.format)}>the format and pass mark</a>.
+  </p>
+</GuideLayout>

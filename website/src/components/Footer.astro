@@ -1,0 +1,121 @@
+---
+import { guideList, guidePath } from '../lib/guides.ts';
+import { BOOKLET_URL, DISCLAIMER, OFFICIAL_PRACTICE_URL, SITE_NAME, SUPPORT_URL } from '../lib/site.ts';
+import { topics, topicPath } from '../lib/topics.ts';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap cols">
+    <div class="about">
+      <p class="name">{SITE_NAME}</p>
+      <p>{DISCLAIMER}</p>
+    </div>
+    <nav aria-label="Practice">
+      <p class="head">Practise</p>
+      <ul>
+        <li><a href="/practice-test/">Timed mock test</a></li>
+        {topics.map((t) => <li><a href={topicPath(t)}>{t.name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <p class="head">Guides</p>
+      <ul>
+        {guideList.map((g) => <li><a href={guidePath(g)}>{g.title}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Site">
+      <p class="head">More</p>
+      <ul>
+        <li><a href="/app/">The app</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/attribution/">Sources and licence</a></li>
+        <li><a href={SUPPORT_URL} rel="noopener">Report a problem</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap base">
+    <p>© {year} {SITE_NAME}</p>
+    <p>
+      Official sources:
+      <a href={BOOKLET_URL} rel="noopener">Our Common Bond</a> ·
+      <a href={OFFICIAL_PRACTICE_URL} rel="noopener">Home Affairs practice test</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: #060f20;
+    color: #a9bcd9;
+    font-size: 0.92rem;
+    padding: 64px 0 32px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.4fr 1.1fr 1.3fr 0.8fr;
+    gap: 36px;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .head {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #ffc36b;
+    margin-bottom: 12px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 9px;
+    line-height: 1.4;
+  }
+  a {
+    color: #cfdff7;
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid #1c3252;
+    font-size: 0.84rem;
+  }
+  .base p {
+    margin: 0;
+  }
+  .base a {
+    text-decoration: underline;
+  }
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .about {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 520px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

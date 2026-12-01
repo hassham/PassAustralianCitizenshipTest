@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import apple from '../../../store-assets/badges/app-store-badge.svg';
+import play from '../../../store-assets/badges/google-play-badge.png';
+import { APP_STORE_URL, PLAY_URL } from '../lib/site.ts';
+
+interface Props {
+  center?: boolean;
+}
+const { center = false } = Astro.props;
+---
+
+<div class:list={['badges', { center }]}>
+  <a href={APP_STORE_URL} data-store="ios" rel="noopener">
+    <img src={apple.src} width="162" height="54" alt="Download on the App Store" />
+  </a>
+  <a href={PLAY_URL} data-store="android" rel="noopener">
+    <Image src={play} width={181} densities={[1, 2]} alt="Get it on Google Play" />
+  </a>
+</div>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .center {
+    justify-content: center;
+  }
+  a {
+    display: block;
+    line-height: 0;
+    border-radius: 10px;
+    transition: transform 0.18s ease;
+  }
+  a:hover {
+    transform: translateY(-2px);
+  }
+  img {
+    height: 54px;
+    width: auto;
+  }
+  @media (max-width: 480px) {
+    .badges {
+      gap: 10px;
+    }
+    img {
+      height: 47px;
+    }
+  }
+</style>

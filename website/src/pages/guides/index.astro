@@ -1,0 +1,42 @@
+---
+import AppBand from '../../components/AppBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import Base from '../../layouts/Base.astro';
+import { guideList, guidePath } from '../../lib/guides.ts';
+
+const trail = [{ name: 'Guides', path: '/guides/' }];
+---
+
+<Base
+  title="Australian Citizenship Test Guides"
+  description="Plain-English guides to the Australian citizenship test: format and pass mark, Australian values, a study plan and the Our Common Bond booklet."
+  trail={trail}
+>
+  <PageHero title="Citizenship test guides" eyebrow="Plain English" trail={trail}>
+    <p class="lead">Short, clear explanations of how the test works and how to prepare for it.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid" style="--min:420px">
+        {
+          guideList.map((g) => (
+            <a class="card link-card" href={guidePath(g)}>
+              <h2 class="name">{g.title}</h2>
+              <p>{g.summary}</p>
+              <span class="more">{g.minutes} minute read</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <AppBand />
+</Base>
+
+<style>
+  .name {
+    font-size: 1.5rem;
+  }
+</style>

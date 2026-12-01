@@ -1,0 +1,42 @@
+---
+// Short address for flyers and QR codes: phones go straight to their store.
+// Kept out of search results, so the redirect never affects the home page.
+import PageHero from '../components/PageHero.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Get the Pass Citizenship Test App"
+  description="Download the free Pass Citizenship Test app from the App Store or Google Play."
+  noindex
+>
+  <PageHero title="Get the free app">
+    <p class="lead">Choose your store. On a phone, we open the right one for you.</p>
+    <p id="redirecting" hidden>Opening the store… <a href="#stay" id="stay">Stay on this page</a></p>
+    <div class="btn-row"><StoreBadges /></div>
+    <p><a href="/app/">See what is in the app</a></p>
+  </PageHero>
+</Base>
+
+<script>
+  const agent = navigator.userAgent;
+  const isAndroid = /Android/.test(agent);
+  // iPadOS reports itself as a Mac, but only the iPad has a touch screen.
+  const isIos =
+    /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  const link = document.querySelector<HTMLAnchorElement>(
+    `[data-store="${isAndroid ? 'android' : 'ios'}"]`,
+  );
+
+  if ((isAndroid || isIos) && link) {
+    const notice = document.getElementById('redirecting')!;
+    notice.hidden = false;
+    const timer = window.setTimeout(() => window.location.assign(link.href), 700);
+    document.getElementById('stay')!.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.clearTimeout(timer);
+      notice.hidden = true;
+    });
+  }
+</script>

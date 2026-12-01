@@ -1,0 +1,52 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Base from '../layouts/Base.astro';
+import { APP_PRIVACY_URL, SUPPORT_URL } from '../lib/site.ts';
+
+const trail = [{ name: 'Privacy', path: '/privacy/' }];
+---
+
+<Base
+  title="Website Privacy | Pass Citizenship Test"
+  description="This website uses no cookies and no tracking scripts. What is stored in your browser and what our host processes."
+  trail={trail}
+>
+  <PageHero title="Website privacy" trail={trail}>
+    <p class="lead">No cookies, no accounts and no tracking scripts.</p>
+  </PageHero>
+  <div class="section-tight">
+    <div class="wrap narrow prose">
+      <p class="small">Effective 1 December 2026. This page covers the website only.</p>
+
+      <h2>Stored in your browser</h2>
+      <p>
+        To make the site work, your browser’s local storage may keep your light or dark theme choice and your
+        most recent mock test (questions, answers, flags and timing). This stays on your device and is not
+        sent to us. Clearing this site’s data in your browser removes it.
+      </p>
+
+      <h2>Hosting</h2>
+      <p>
+        The site is hosted by Vercel. Like any web host, it processes technical request data, such as your IP
+        address and browser type, to deliver and protect the site. See
+        <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel’s privacy policy</a>.
+      </p>
+
+      <h2>Links to app stores and other sites</h2>
+      <p>
+        Links to the App Store, Google Play and government websites take you to services with their own
+        privacy policies. Our Google Play links include a label saying the visit came from this website, which
+        lets Google show the developer how many installs came from here. It does not identify you to us.
+      </p>
+
+      <h2>The app</h2>
+      <p>The mobile app has its own <a href={APP_PRIVACY_URL} rel="noopener">privacy policy</a>.</p>
+
+      <h2>Questions</h2>
+      <p>
+        Use the <a href={SUPPORT_URL} rel="noopener">public support page</a>. Do not include personal details in
+        a public post.
+      </p>
+    </div>
+  </div>
+</Base>

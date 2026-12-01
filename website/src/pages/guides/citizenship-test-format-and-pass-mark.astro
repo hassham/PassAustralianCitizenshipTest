@@ -1,0 +1,67 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { guides, guidePath } from '../../lib/guides.ts';
+import { BOOKLET_URL, HOME_AFFAIRS_TEST_URL, OFFICIAL_PRACTICE_URL } from '../../lib/site.ts';
+---
+
+<GuideLayout guide={guides.format}>
+  <h2>The test at a glance</h2>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        <tr><th scope="row">Questions</th><td>20, multiple choice</td></tr>
+        <tr><th scope="row">Time limit</th><td>45 minutes</td></tr>
+        <tr><th scope="row">Overall pass mark</th><td>At least 15 out of 20 (75%)</td></tr>
+        <tr><th scope="row">Australian values</th><td>All 5 values questions correct</td></tr>
+        <tr><th scope="row">Language</th><td>English only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Source: the Department of Home Affairs
+    <a href={OFFICIAL_PRACTICE_URL} rel="noopener">practice test page</a>.
+  </p>
+
+  <h2>Both pass rules apply</h2>
+  <p>
+    You need at least 75% overall <strong>and</strong> all 5 Australian values questions correct. Meeting
+    one rule does not make up for missing the other.
+  </p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">Overall</th><th scope="col">Values</th><th scope="col">Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>19 of 20</td><td>4 of 5</td><td>Not passed</td></tr>
+        <tr><td>15 of 20</td><td>5 of 5</td><td>Passed</td></tr>
+        <tr><td>14 of 20</td><td>5 of 5</td><td>Not passed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    That is why it makes sense to learn the <a href={guidePath(guides.values)}>values section</a> until you
+    never miss a question.
+  </p>
+
+  <h2>During the test</h2>
+  <ul>
+    <li>You can answer the questions in any order.</li>
+    <li>You can skip a question and come back to it.</li>
+    <li>You cannot refer to books, notes or other written materials.</li>
+    <li>You cannot use mobile phones or other electronic devices.</li>
+  </ul>
+
+  <h2>Where the questions come from</h2>
+  <p>
+    The questions are based on <a href={BOOKLET_URL} rel="noopener">Australian Citizenship: Our Common Bond</a>,
+    which is available in English and a range of community languages. The test itself is in English. See our
+    <a href={guidePath(guides.booklet)}>guide to the booklet</a>.
+  </p>
+
+  <h2>Bookings, fees, resits and exemptions</h2>
+  <p>
+    These depend on your application and can change, so we do not summarise them here. Check the current
+    <a href={HOME_AFFAIRS_TEST_URL} rel="noopener">Home Affairs test and interview information</a>.
+  </p>
+</GuideLayout>
