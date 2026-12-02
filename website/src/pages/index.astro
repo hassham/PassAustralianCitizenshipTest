@@ -1,0 +1,353 @@
+---
+import categories from '../../../store-assets/ios/02-practice-categories.png';
+import exam from '../../../store-assets/ios/03-mock-exam.png';
+import passed from '../../../store-assets/ios/05-exam-passed.png';
+import Phone from '../components/Phone.astro';
+import Practice from '../components/Practice.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import Base from '../layouts/Base.astro';
+import { guideList, guidePath } from '../lib/guides.ts';
+import { appCountFor, appQuestionCount, examConfig, questionsFor, webQuestionCount } from '../lib/questions.ts';
+import { OFFICIAL_PRACTICE_URL, SITE_NAME, absoluteUrl } from '../lib/site.ts';
+import { topics, topicPath } from '../lib/topics.ts';
+
+const needed = Math.ceil((examConfig.questionCount * examConfig.passPercentage) / 100);
+
+const faq = [
+  {
+    q: 'Is this the official citizenship test website?',
+    a: 'No. This is an independent study resource, not affiliated with or endorsed by the Australian Government. The Department of Home Affairs runs its own practice test.',
+  },
+  {
+    q: 'Is it really free?',
+    a: 'Yes. The questions on this website and the app are free, with no account and no ads.',
+  },
+  {
+    q: 'Are these the questions I will get on the day?',
+    a: 'No. These are practice questions written from the official booklet, Our Common Bond. The questions in the real test will be different, so learn the ideas rather than memorising answers.',
+  },
+  {
+    q: 'What is the pass mark?',
+    a: `You need at least ${needed} of ${examConfig.questionCount} correct (${examConfig.passPercentage}%) and all ${examConfig.valuesCount} Australian values questions correct. Both rules apply.`,
+  },
+  {
+    q: 'How many questions can I practise?',
+    a: `${webQuestionCount} on this website, and ${appQuestionCount} in the free app for iPhone and Android.`,
+  },
+  {
+    q: 'Does the website collect my answers?',
+    a: 'No. Your answers stay in your browser. There are no cookies and no tracking scripts.',
+  },
+];
+---
+
+<Base
+  title="Australian Citizenship Practice Test: Free Mock Test & Questions"
+  description={`Free, unofficial practice for the Australian Citizenship Test. Take a timed ${examConfig.questionCount} question mock test and study by topic, with Our Common Bond page references.`}
+  jsonLd={[
+    { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl('/'), inLanguage: 'en-AU' },
+  ]}
+>
+  <section class="hero top">
+    <div class="wrap top-grid">
+      <div class="rise">
+        <span class="eyebrow">Free · No sign-up · No ads</span>
+        <h1>Practise for the Australian Citizenship Test</h1>
+        <p class="lead">
+          Sit a timed mock test with the real pass rules, learn from every answer and know where each
+          one comes from in <em>Our Common Bond</em>.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href="/practice-test/">Start the free mock test</a>
+          <a class="btn btn-line" href="/practice/">Practise by topic</a>
+        </div>
+        <ul class="facts">
+          <li>{examConfig.questionCount} questions</li>
+          <li>{examConfig.durationMinutes} minutes</li>
+          <li>{examConfig.passPercentage}% to pass</li>
+          <li>All {examConfig.valuesCount} values questions</li>
+        </ul>
+      </div>
+      <div class="sample rise rise-2">
+        <p class="sample-label">Try three Australian values questions</p>
+        <Practice id="sample" label="Sample questions" questions={questionsFor('values')} round={3} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The rules</span>
+        <h2>Two things must go right on the day</h2>
+        <p>
+          A high score is not enough on its own. Miss one Australian values question and the test is
+          not passed.
+        </p>
+      </div>
+      <div class="grid rules">
+        <div class="card reveal">
+          <p class="figure">{needed}<span>/{examConfig.questionCount}</span></p>
+          <h3>Overall score</h3>
+          <p>At least {examConfig.passPercentage}% of all questions answered correctly.</p>
+        </div>
+        <div class="card highlight reveal">
+          <p class="figure">{examConfig.valuesCount}<span>/{examConfig.valuesCount}</span></p>
+          <h3>Australian values</h3>
+          <p>Every values question correct, with no exceptions.</p>
+        </div>
+        <div class="card reveal">
+          <p class="figure">{examConfig.durationMinutes}<span> min</span></p>
+          <h3>Time limit</h3>
+          <p>For {examConfig.questionCount} multiple choice questions, in English.</p>
+        </div>
+      </div>
+      <p class="small after">
+        <a href={guidePath(guideList[0]!)}>Read how the test works</a>, or try the
+        <a href={OFFICIAL_PRACTICE_URL} rel="noopener">official Home Affairs practice test</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Study by topic</span>
+        <h2>Four parts, one at a time</h2>
+        <p>The testable section of the booklet has four parts. Work through each until it feels easy.</p>
+      </div>
+      <div class="grid" style="--min:240px">
+        {
+          topics.map((t) => (
+            <a class="card link-card reveal" href={topicPath(t)}>
+              <span>
+                <span class:list={['badge', { 'badge-warn': t.id === 'values' }]}>
+                  {t.id === 'values' ? 'Must score 5/5' : `Part ${t.part}`}
+                </span>
+              </span>
+              <h3 class="topic-name">{t.name}</h3>
+              <p>{t.short}</p>
+              <span class="more">
+                {questionsFor(t.id).length} free questions · {appCountFor(t.id)} in the app
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero showcase">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">The free app</span>
+        <h2>All {appQuestionCount} questions in your pocket</h2>
+        <p class="lead">
+          Timed mock exams, topic practice, starred questions and progress tracking. Works offline,
+          with no ads, no account and no data collected.
+        </p>
+      </div>
+      <div class="phones">
+        <figure class="side reveal">
+          <Phone src={categories} width={230} alt="App screen for choosing practice topics" />
+          <figcaption>Choose your topics</figcaption>
+        </figure>
+        <figure class="middle reveal">
+          <Phone src={exam} width={265} alt="App screen showing a timed mock exam question" />
+          <figcaption>Sit a timed mock exam</figcaption>
+        </figure>
+        <figure class="side reveal">
+          <Phone src={passed} width={230} alt="App screen showing a passed mock exam and both pass rules" />
+          <figcaption>Check both pass rules</figcaption>
+        </figure>
+      </div>
+      <StoreBadges center />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">A simple plan</span>
+        <h2>From first read to ready</h2>
+      </div>
+      <ol class="grid steps">
+        <li class="card reveal">
+          <h3>Read the booklet</h3>
+          <p>Start with the four testable parts of <em>Our Common Bond</em>. Everything else builds on it.</p>
+        </li>
+        <li class="card reveal">
+          <h3>Practise each topic</h3>
+          <p>Answer questions, read the explanation and look up the page for anything you miss.</p>
+        </li>
+        <li class="card reveal">
+          <h3>Rehearse under time</h3>
+          <p>Take mock tests until you pass comfortably, including every values question.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Guides</span>
+        <h2>Understand the test</h2>
+      </div>
+      <div class="grid" style="--min:240px">
+        {
+          guideList.map((g) => (
+            <a class="card link-card reveal" href={guidePath(g)}>
+              <h3>{g.title}</h3>
+              <p>{g.summary}</p>
+              <span class="more">{g.minutes} minute read</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow faq">
+      <h2>Common questions</h2>
+      {
+        faq.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <div>
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top {
+    padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 104px);
+  }
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .top .lead {
+    max-width: 560px;
+    margin-bottom: 32px;
+  }
+  .sample {
+    min-width: 0;
+  }
+  .sample-label {
+    margin: 0 0 12px;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: #bfd2ee;
+  }
+  .sample :global(.quiz) {
+    min-height: 480px;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.65);
+  }
+  .rules .card {
+    text-align: center;
+  }
+  .figure {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--brand);
+  }
+  .figure span {
+    font-size: 1.7rem;
+    color: var(--muted);
+  }
+  .highlight {
+    border: 2px solid var(--accent);
+  }
+  .highlight .figure {
+    color: var(--accent-text);
+  }
+  .rules p:last-child {
+    color: var(--muted);
+    margin: 0;
+  }
+  .after {
+    margin: 24px 0 0;
+  }
+  .topic-name {
+    margin-top: 16px;
+  }
+  .center {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .phones {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(12px, 4vw, 48px);
+    margin-bottom: 44px;
+  }
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    min-width: 0;
+  }
+  .side {
+    flex: 0 1 250px;
+  }
+  .middle {
+    flex: 0 1 285px;
+  }
+  figcaption {
+    margin-top: 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #cfdff7;
+    text-align: center;
+  }
+  .steps {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .steps p {
+    color: var(--muted);
+    margin: 0;
+  }
+  @media (max-width: 920px) {
+    .top-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 680px) {
+    .side {
+      display: none;
+    }
+  }
+</style>

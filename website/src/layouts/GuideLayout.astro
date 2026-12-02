@@ -1,0 +1,92 @@
+---
+import AppBand from '../components/AppBand.astro';
+import PageHero from '../components/PageHero.astro';
+import { guideList, guidePath, type Guide } from '../lib/guides.ts';
+import { SITE_NAME, absoluteUrl } from '../lib/site.ts';
+import Base from './Base.astro';
+
+interface Props {
+  guide: Guide;
+}
+const { guide } = Astro.props;
+const path = guidePath(guide);
+const trail = [
+  { name: 'Guides', path: '/guides/' },
+  { name: guide.title, path },
+];
+const date = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const publisher = { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') };
+---
+
+<Base
+  title={guide.title}
+  description={guide.description}
+  trail={trail}
+  type="article"
+  jsonLd={[
+    {
+      '@type': 'Article',
+      headline: guide.title,
+      description: guide.description,
+      datePublished: guide.published,
+      dateModified: guide.checked,
+      inLanguage: 'en-AU',
+      mainEntityOfPage: absoluteUrl(path),
+      image: absoluteUrl('/og.png'),
+      author: publisher,
+      publisher,
+    },
+  ]}
+>
+  <PageHero title={guide.title} eyebrow="Guide" trail={trail}>
+    <p class="lead">{guide.summary}</p>
+    <ul class="facts">
+      <li>{guide.minutes} minute read</li>
+      <li>Last checked <time datetime={guide.checked}>{date(guide.checked)}</time></li>
+    </ul>
+  </PageHero>
+
+  <article class="section-tight">
+    <div class="wrap narrow prose">
+      <slot />
+
+      <div class="card cta">
+        <h2>Test yourself now</h2>
+        <p>Take a free timed mock test with both pass rules applied.</p>
+        <a class="btn btn-accent" href="/practice-test/">Start the mock test</a>
+      </div>
+
+      <h2>More guides</h2>
+      <ul>
+        {
+          guideList
+            .filter((g) => g.slug !== guide.slug)
+            .map((g) => (
+              <li>
+                <a href={guidePath(g)}>{g.title}</a>
+              </li>
+            ))
+        }
+      </ul>
+    </div>
+  </article>
+
+  <AppBand />
+</Base>
+
+<style>
+  .cta {
+    margin: 48px 0;
+    border-color: var(--accent);
+  }
+  .cta h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+  }
+</style>

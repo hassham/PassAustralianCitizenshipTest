@@ -1,0 +1,24 @@
+---
+import '../styles/quiz.css';
+import type { WebQuestion } from '../lib/bank.ts';
+
+interface Props {
+  id: string;
+  questions: WebQuestion[];
+  label: string;
+  /** How many questions each round asks. Defaults to all of them. */
+  round?: number;
+}
+const { id, questions, label, round = questions.length } = Astro.props;
+const data = JSON.stringify(questions).replace(/</g, '\\u003c');
+---
+
+<div class="quiz card" id={id} data-practice data-round={round} role="group" aria-label={label}>
+  <noscript><p>Turn on JavaScript to use the interactive questions.</p></noscript>
+  <script is:inline type="application/json" set:html={data} />
+  <div data-stage></div>
+</div>
+
+<script>
+  import '../scripts/practice.ts';
+</script>

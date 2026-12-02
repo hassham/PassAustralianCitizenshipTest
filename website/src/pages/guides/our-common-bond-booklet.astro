@@ -1,0 +1,57 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { guides, guidePath } from '../../lib/guides.ts';
+import { BOOKLET_URL, LICENCE_URL } from '../../lib/site.ts';
+import { topics, topicPath } from '../../lib/topics.ts';
+---
+
+<GuideLayout guide={guides.booklet}>
+  <h2>What it is</h2>
+  <p>
+    <a href={BOOKLET_URL} rel="noopener">Australian Citizenship: Our Common Bond</a> is the Australian
+    Government booklet that citizenship test questions are based on. It is published by the Department of
+    Home Affairs and is available in English and a range of community languages.
+  </p>
+
+  <h2>The four testable parts</h2>
+  <p>Page numbers refer to the PDF of the 2020 testable edition.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">Part</th><th scope="col">Pages</th><th scope="col">Practise</th></tr>
+      </thead>
+      <tbody>
+        {
+          topics.map((t) => (
+            <tr>
+              <td>
+                {t.part}. {t.name}
+              </td>
+              <td>{t.pages.replace('pages ', '')}</td>
+              <td>
+                <a href={topicPath(t)}>Questions</a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>A glossary follows the four parts. It is worth reading, because it defines words the questions use.</p>
+
+  <h2>How to read it efficiently</h2>
+  <ul>
+    <li>Skim a part’s headings first, so you know its shape.</li>
+    <li>Note names, dates, roles and which level of government does what.</li>
+    <li>Pay closest attention to Part 4: <a href={guidePath(guides.values)}>all values questions must be correct</a>.</li>
+    <li>Practise straight afterwards and return to the page for anything you miss.</li>
+  </ul>
+
+  <h2>Use the current edition</h2>
+  <p>
+    Download the booklet from the official page above, so that you have the version Home Affairs currently
+    publishes. The testable edition is shared under a
+    <a href={LICENCE_URL} rel="noopener">Creative Commons Attribution 4.0 International licence</a>, with the
+    Commonwealth Coat of Arms excluded.
+  </p>
+</GuideLayout>

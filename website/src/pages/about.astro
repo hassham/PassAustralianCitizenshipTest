@@ -1,0 +1,46 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Base from '../layouts/Base.astro';
+import { appQuestionCount, webQuestionCount } from '../lib/questions.ts';
+import { DISCLAIMER, SUPPORT_URL } from '../lib/site.ts';
+
+const trail = [{ name: 'About', path: '/about/' }];
+---
+
+<Base
+  title="About Pass Citizenship Test"
+  description="Who makes Pass Citizenship Test, how the questions are written and how to report a mistake."
+  trail={trail}
+>
+  <PageHero title="About this site" trail={trail} />
+  <div class="section-tight">
+    <div class="wrap narrow prose">
+      <p>
+        Pass Citizenship Test is made by an independent developer. It is a free website and mobile app for
+        people preparing for the Australian Citizenship Test.
+      </p>
+      <p class="note">{DISCLAIMER}</p>
+
+      <h2>How the questions are written</h2>
+      <p>
+        Questions are an unofficial adaptation of material in <em>Australian Citizenship: Our Common Bond</em>,
+        and each one points to the booklet pages it comes from, so you can check it yourself. This website
+        offers {webQuestionCount} of them; the app has {appQuestionCount}.
+      </p>
+
+      <h2>Spotted a mistake?</h2>
+      <p>
+        Please <a href={SUPPORT_URL} rel="noopener">report it on the public support page</a>, with the
+        question text. A GitHub account is needed, and what you post there is public, so do not include
+        personal details.
+      </p>
+
+      <h2>What we do not do</h2>
+      <ul>
+        <li>No ads, accounts or tracking.</li>
+        <li>No promise that you will pass.</li>
+        <li>No migration or legal advice.</li>
+      </ul>
+    </div>
+  </div>
+</Base>

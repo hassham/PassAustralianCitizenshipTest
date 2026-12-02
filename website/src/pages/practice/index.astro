@@ -1,0 +1,60 @@
+---
+import AppBand from '../../components/AppBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import Base from '../../layouts/Base.astro';
+import { appCountFor, questionsFor, webQuestionCount } from '../../lib/questions.ts';
+import { topics, topicPath } from '../../lib/topics.ts';
+
+const trail = [{ name: 'Practice', path: '/practice/' }];
+---
+
+<Base
+  title="Citizenship Test Practice Questions by Topic"
+  description="Free Australian citizenship practice questions in four topics, including Australian values, with answers explained and Our Common Bond page references."
+  trail={trail}
+>
+  <PageHero title="Practise by topic" eyebrow={`${webQuestionCount} free questions`} trail={trail}>
+    <p class="lead">
+      Pick one of the four testable parts of the booklet. Each answer comes with a short explanation and
+      the page to check.
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid" style="--min:420px">
+        {
+          topics.map((t) => (
+            <a class="card link-card" href={topicPath(t)}>
+              <span>
+                <span class:list={['badge', { 'badge-warn': t.id === 'values' }]}>
+                  {t.id === 'values' ? `Part ${t.part} · Must score 5/5` : `Part ${t.part}`}
+                </span>
+              </span>
+              <h2 class="name">{t.name}</h2>
+              <p>{t.intro}</p>
+              <span class="more">
+                {questionsFor(t.id).length} free questions · {appCountFor(t.id)} in the app
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <p class="after">
+        Ready to put it together? <a href="/practice-test/">Take the timed mock test</a>.
+      </p>
+    </div>
+  </section>
+
+  <AppBand />
+</Base>
+
+<style>
+  .name {
+    font-size: 1.5rem;
+    margin-top: 16px;
+  }
+  .after {
+    margin: 28px 0 0;
+  }
+</style>

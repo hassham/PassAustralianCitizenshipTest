@@ -1,0 +1,62 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { guides, guidePath } from '../../lib/guides.ts';
+import { BOOKLET_URL, OFFICIAL_PRACTICE_URL } from '../../lib/site.ts';
+---
+
+<GuideLayout guide={guides.study}>
+  <p>
+    This is our suggested approach, not official advice. Adjust the pace to your English reading level and
+    the time you have.
+  </p>
+
+  <h2>1. Get the official booklet</h2>
+  <p>
+    All test questions are based on <a href={BOOKLET_URL} rel="noopener">Our Common Bond</a>. It comes in
+    English and several community languages. If you read it in another language first, go back over it in
+    English, because the test is in English. See <a href={guidePath(guides.booklet)}>what is inside</a>.
+  </p>
+
+  <h2>2. Read one part at a time</h2>
+  <p>
+    Take the four testable parts one at a time. After each part, close the booklet and explain the main
+    ideas in your own words. If you cannot, read that section again.
+  </p>
+
+  <h2>3. Practise by topic</h2>
+  <p>Answer questions straight after reading, while the material is fresh.</p>
+  <ul>
+    <li><a href="/practice/australia-and-its-people/">Australia and its people</a></li>
+    <li><a href="/practice/democratic-beliefs-rights-liberties/">Democratic beliefs, rights and liberties</a></li>
+    <li><a href="/practice/government-and-law/">Government and the law</a></li>
+    <li><a href="/practice/australian-values/">Australian values</a></li>
+  </ul>
+
+  <h2>4. Treat values as a must-pass</h2>
+  <p>
+    All five values questions must be correct, so give <a href={guidePath(guides.values)}>this section</a>
+    extra rounds until you stop making mistakes.
+  </p>
+
+  <h2>5. Learn words, not just answers</h2>
+  <p>
+    The booklet has a glossary. Terms such as <em>referendum</em>, <em>electorate</em> and
+    <em>executive power</em> are much easier to answer when you know exactly what they mean. Real test
+    questions will be worded differently from practice questions, so understanding matters more than memory.
+  </p>
+
+  <h2>6. Rehearse under time</h2>
+  <p>
+    Take a <a href="/practice-test/">timed mock test</a> and the
+    <a href={OFFICIAL_PRACTICE_URL} rel="noopener">official practice test</a>. Review every miss. A good sign
+    you are ready is passing several attempts in a row with all values questions correct, though no practice
+    result guarantees a pass.
+  </p>
+
+  <h2>The week before</h2>
+  <ul>
+    <li>Reread the values section and the pages behind your past mistakes.</li>
+    <li>Do short rounds each day instead of one long session.</li>
+    <li>Check your appointment details and what you need to bring in your official notification.</li>
+  </ul>
+</GuideLayout>

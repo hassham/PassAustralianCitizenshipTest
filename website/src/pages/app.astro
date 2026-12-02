@@ -1,0 +1,150 @@
+---
+import categories from '../../../store-assets/ios/02-practice-categories.png';
+import exam from '../../../store-assets/ios/03-mock-exam.png';
+import starred from '../../../store-assets/ios/06-starred-questions.png';
+import PageHero from '../components/PageHero.astro';
+import Phone from '../components/Phone.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import Base from '../layouts/Base.astro';
+import { appQuestionCount, examConfig } from '../lib/questions.ts';
+import { APP_STORE_URL, PLAY_URL_PLAIN, SITE_NAME, absoluteUrl } from '../lib/site.ts';
+
+const trail = [{ name: 'The app', path: '/app/' }];
+
+const sections = [
+  {
+    title: 'Practise what you need',
+    image: categories,
+    alt: 'App screen listing the four practice topics with question counts',
+    points: [
+      `${appQuestionCount} practice questions across the four testable topics`,
+      'An explanation and an Our Common Bond page reference with each question',
+      'Choose one topic or several, and how many questions to answer',
+    ],
+  },
+  {
+    title: 'Rehearse the real thing',
+    image: exam,
+    alt: 'App screen showing a timed mock exam question and the remaining time',
+    points: [
+      `Timed mock exams: ${examConfig.questionCount} questions in ${examConfig.durationMinutes} minutes`,
+      `${examConfig.valuesCount} Australian values questions in every exam, with both pass rules applied`,
+      'Review your answers and look back through your exam history',
+    ],
+  },
+  {
+    title: 'Fix your weak spots',
+    image: starred,
+    alt: 'App screen listing starred questions saved for revision',
+    points: [
+      'Star difficult questions and come back to them',
+      'Track accuracy by topic and see which areas need work',
+      'A readiness score once you have practised enough in every topic',
+    ],
+  },
+];
+---
+
+<Base
+  title="Citizenship Test App for iPhone and Android (Free)"
+  description={`A free, unofficial Australian citizenship test app with ${appQuestionCount} practice questions and timed mock exams. Works offline with no ads or account.`}
+  trail={trail}
+  jsonLd={[
+    {
+      '@type': 'MobileApplication',
+      name: SITE_NAME,
+      operatingSystem: 'iOS, Android',
+      applicationCategory: 'EducationalApplication',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'AUD' },
+      installUrl: [APP_STORE_URL, PLAY_URL_PLAIN],
+      url: absoluteUrl('/app/'),
+    },
+  ]}
+>
+  <PageHero title="The free citizenship test app" eyebrow="iPhone and Android" trail={trail}>
+    <p class="lead">
+      All {appQuestionCount} questions, timed mock exams and progress tracking. Works offline, with no ads, no
+      in-app purchases, no account and no data collected.
+    </p>
+    <div class="btn-row"><StoreBadges /></div>
+  </PageHero>
+
+  {
+    sections.map((section, index) => (
+      <section class:list={['section', { 'section-alt': index % 2 === 1 }]}>
+        <div class:list={['wrap', 'feature', { flip: index % 2 === 1 }]}>
+          <div>
+            <h2>{section.title}</h2>
+            <ul>
+              {section.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="shot reveal">
+            <Phone src={section.image} width={280} alt={section.alt} />
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section hero">
+    <div class="wrap narrow end">
+      <h2>Download it free</h2>
+      <p class="lead">The app is in English, like the test.</p>
+      <StoreBadges center />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .flip > div:first-child {
+    order: 2;
+  }
+  .shot {
+    justify-self: center;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding-left: 34px;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+  }
+  li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .end {
+    text-align: center;
+  }
+  @media (max-width: 760px) {
+    .feature {
+      grid-template-columns: 1fr;
+    }
+    .flip > div:first-child {
+      order: 0;
+    }
+  }
+</style>

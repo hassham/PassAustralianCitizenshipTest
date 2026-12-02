@@ -1,0 +1,149 @@
+---
+import AppBand from '../../components/AppBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import Practice from '../../components/Practice.astro';
+import Base from '../../layouts/Base.astro';
+import { guides, guidePath } from '../../lib/guides.ts';
+import { appCountFor, examConfig, questionsFor } from '../../lib/questions.ts';
+import { BOOKLET_URL } from '../../lib/site.ts';
+import { topics, topicPath, type Topic } from '../../lib/topics.ts';
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } }));
+}
+
+interface Props {
+  topic: Topic;
+}
+const { topic } = Astro.props;
+const questions = questionsFor(topic.id);
+const others = topics.filter((t) => t.id !== topic.id);
+const trail = [
+  { name: 'Practice', path: '/practice/' },
+  { name: topic.name, path: topicPath(topic) },
+];
+---
+
+<Base title={topic.title} description={topic.description} trail={trail}>
+  <PageHero
+    title={topic.id === 'values' ? 'Australian values practice questions' : `${topic.name}: practice questions`}
+    eyebrow={`Part ${topic.part} · ${topic.pages}`}
+    trail={trail}
+  >
+    <p class="lead">{topic.intro}</p>
+    <div class="btn-row">
+      <a class="btn btn-accent" href="#practise">Start practising</a>
+      <a class="btn btn-line" href="#answers">Read all answers</a>
+    </div>
+  </PageHero>
+
+  <section class="section-tight" id="practise">
+    <div class="wrap narrow">
+      <h2>Practise {questions.length} questions</h2>
+      {
+        topic.id === 'values' && (
+          <p class="note">
+            In the test, all {examConfig.valuesCount} values questions must be correct. Aim for a full score
+            here every time.
+          </p>
+        )
+      }
+      <Practice id="topic-practice" label={`${topic.name} practice`} questions={questions} />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap narrow">
+      <h2>What this part covers</h2>
+      <ul>
+        {topic.covers.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>
+        Read {topic.pages} of <a href={BOOKLET_URL} rel="noopener">Australian Citizenship: Our Common Bond</a>
+        (testable section, 2020 edition). The app has {appCountFor(topic.id)} questions on this part.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="answers">
+    <div class="wrap narrow faq">
+      <h2>Questions and answers</h2>
+      <p class="small">Try each one in your head before opening the answer.</p>
+      <ol class="answers">
+        {
+          questions.map((q) => (
+            <li class="card">
+              <h3>{q.text}</h3>
+              <ul class="choices">
+                {q.options.map((o) => <li>{o.text}</li>)}
+              </ul>
+              <details>
+                <summary>Show answer</summary>
+                <div>
+                  <p>
+                    <strong>{q.options.find((o) => o.correct)!.text}</strong>
+                  </p>
+                  <p>{q.explanation}</p>
+                  <p class="small">Our Common Bond, {q.reference}</p>
+                </div>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h2 class="next">Keep going</h2>
+      <ul>
+        {
+          others.map((t) => (
+            <li>
+              <a href={topicPath(t)}>{t.name}</a>
+            </li>
+          ))
+        }
+        <li><a href="/practice-test/">Timed mock test</a></li>
+        <li>
+          <a href={guidePath(topic.id === 'values' ? guides.values : guides.study)}>
+            {topic.id === 'values' ? guides.values.title : guides.study.title}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <AppBand />
+</Base>
+
+<style>
+  .answers {
+    margin: 0 0 56px;
+    padding: 0;
+    list-style: none;
+    counter-reset: question;
+  }
+  .answers > li {
+    counter-increment: question;
+    margin-bottom: 18px;
+  }
+  .answers h3 {
+    font-size: 1.15rem;
+  }
+  .answers h3::before {
+    content: counter(question) '. ';
+    color: var(--accent-text);
+  }
+  .choices {
+    color: var(--muted);
+    padding-left: 22px;
+  }
+  .answers details {
+    margin: 0;
+    background: var(--bg-alt);
+  }
+  .answers summary {
+    padding-block: 12px;
+  }
+  .next {
+    font-size: 1.5rem;
+  }
+</style>

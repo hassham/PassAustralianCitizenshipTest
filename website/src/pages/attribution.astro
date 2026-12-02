@@ -1,0 +1,47 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Base from '../layouts/Base.astro';
+import { BOOKLET_URL, DISCLAIMER, LICENCE_URL, OFFICIAL_PRACTICE_URL } from '../lib/site.ts';
+
+const trail = [{ name: 'Sources and licence', path: '/attribution/' }];
+---
+
+<Base
+  title="Sources, Licence and Disclaimer | Pass Citizenship Test"
+  description="The official sources behind our practice questions, the Creative Commons attribution and our unofficial status."
+  trail={trail}
+>
+  <PageHero title="Sources and licence" trail={trail} />
+  <div class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>Source material</h2>
+      <p>
+        <a href={BOOKLET_URL} rel="noopener">Australian Citizenship: Our Common Bond</a> (testable section, 2020
+        edition), Australian Government, Department of Home Affairs. Source material © Commonwealth of
+        Australia 2020, licensed under
+        <a href={LICENCE_URL} rel="noopener">Creative Commons Attribution 4.0 International</a>.
+      </p>
+      <p>
+        Question wording, answer options and summaries on this site are an unofficial study adaptation of that
+        material. The Commonwealth does not endorse this adaptation.
+      </p>
+      <p>
+        Test format and pass rules: the Department of Home Affairs
+        <a href={OFFICIAL_PRACTICE_URL} rel="noopener">practice test page</a>.
+      </p>
+
+      <h2>Disclaimer</h2>
+      <p>{DISCLAIMER}</p>
+      <p>
+        We try to keep the material accurate and current, but it may contain mistakes or fall out of date.
+        Check anything important against the booklet and current Australian Government guidance.
+      </p>
+
+      <h2>Trademarks</h2>
+      <p>
+        Apple and the App Store are trademarks of Apple Inc. Google Play and the Google Play logo are
+        trademarks of Google LLC.
+      </p>
+    </div>
+  </div>
+</Base>
